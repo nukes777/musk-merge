@@ -1,0 +1,73 @@
+name: 페이지 배포
+
+# Publishes the site when Settings > Pages > Source is "GitHub Actions".
+# With "Deploy from a branch" GitHub publishes by itself; this workflow then only
+# asks GitHub for a fresh build. Its step names say which setting it found.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      type: ${{ steps.src.outputs.type }}
+    steps:
+      - id: src
+        name: Pages 설정 읽기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if info=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '[.build_type, (.source.branch // ""), (.source.path // "")] | join(" ")' 2>/dev/null); then
+            read -r type branch path <<< "$info"
+          else
+            type=off branch= path=
+          fi
+          echo "Pages: type=$type branch=$branch path=$path"
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
+      - name: "확인 결과: Pages가 꺼져 있음 (Settings → Pages → Source에서 GitHub Actions 선택)"
+        if: steps.src.outputs.type == 'off'
+        run: echo "::warning::GitHub Pages is not enabled. Settings > Pages > Source > GitHub Actions."
+
+      - name: "확인 결과: GitHub Actions로 배포 (이 워크플로가 배포함)"
+        if: steps.src.outputs.type == 'workflow'
+        run: echo "Source is GitHub Actions; the deploy job publishes the site."
+
+      - name: "확인 결과: 브랜치 배포 main / (root) (새 빌드 요청)"
+        if: steps.src.outputs.type == 'legacy' && steps.src.outputs.branch == 'main' && steps.src.outputs.path == '/'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::notice::Could not request a build; GitHub builds on the next push."
+
+      - name: "확인 결과: 브랜치 배포인데 main / (root)가 아님 (Settings에서 고치기)"
+        if: steps.src.outputs.type == 'legacy' && (steps.src.outputs.branch != 'main' || steps.src.outputs.path != '/')
+        run: echo "::warning::Pages builds from ${{ steps.src.outputs.branch }} ${{ steps.src.outputs.path }}; this site needs main and / (root)."
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.type == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

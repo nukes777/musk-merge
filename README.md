@@ -20,8 +20,10 @@
 
 ## 처음 한 번 설정
 
-1. 저장소의 **Settings → Pages**에서 Build and deployment의 Source를 **Deploy from a branch**, Branch를 **main**, 폴더를 **/ (root)**로 두고 Save를 누릅니다. 1~2분 뒤 위 주소에서 페이지가 열립니다.
-2. (선택) **Actions** 탭 → **시세·뉴스 갱신** → **Run workflow**를 누르면 일정을 기다리지 않고 바로 한 번 실행합니다.
+1. 저장소의 **Settings → Pages**에서 Build and deployment의 Source를 **GitHub Actions**로 고릅니다. 고르는 즉시 적용되고 저장 버튼은 없습니다. 그다음 **Actions** 탭 → **페이지 배포** → **Run workflow**를 누르면 1~2분 뒤 위 주소에서 페이지가 열립니다. 이후에는 저장소에 무엇을 올릴 때마다 자동으로 다시 배포합니다.
+   - Source를 **Deploy from a branch**로 쓰려면 Branch를 **main**, 폴더를 **/ (root)**로 두고 **Save**를 꼭 눌러야 합니다.
+   - **페이지 배포** 실행 기록의 단계 이름에 지금 어떤 설정인지 나옵니다(꺼져 있음 / GitHub Actions / 브랜치 배포).
+2. (선택) **Actions** 탭 → **시세·뉴스 갱신** → **Run workflow**를 누르면 일정을 기다리지 않고 시세와 뉴스를 바로 한 번 받아 옵니다.
 
 ## 데이터 출처
 
@@ -64,6 +66,8 @@
 | `data/news.json` | 관련 뉴스 |
 | `data/deal.json` | 합병 상황 (직접 고침) |
 | `scripts/update_data.py` | 데이터 갱신 스크립트 (파이썬 표준 라이브러리만 사용) |
+| `.github/workflows/update-data.yml` | 시세·뉴스 갱신 일정 |
+| `.github/workflows/pages.yml` | 페이지 배포 (Source가 GitHub Actions일 때) |
 | `tests/test_update_data.py` | 네트워크 없이 가짜 응답으로 돌리는 테스트: `python3 -m unittest tests/test_update_data.py` |
 
 발표 전의 교환비율과 성사 여부는 모두 가정입니다. 숫자로 바꿔 보는 도구이며 투자 권유가 아닙니다.
