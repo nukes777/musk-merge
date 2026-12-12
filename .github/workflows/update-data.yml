@@ -1,0 +1,57 @@
+name: 시세·뉴스 갱신
+
+# Times are UTC. US trading hours including pre-market and after-hours run from
+# 04:00 to 20:00 New York time, which is 08:00-01:00 UTC across summer and winter time.
+on:
+  schedule:
+    - cron: '*/30 8-23 * * 1-5'   # Mon-Fri, every 30 minutes during US hours
+    - cron: '*/30 0 * * 2-6'      # the last hour of US after-hours (00:00-00:59 UTC next day)
+    - cron: '17 */3 * * *'        # every 3 hours otherwise, for news and weekends
+  workflow_dispatch:              # Actions tab > 시세·뉴스 갱신 > Run workflow
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/update-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Optional browser-like HTTP client
+        run: pip install --disable-pip-version-check --quiet curl_cffi || echo "curl_cffi unavailable; using urllib"
+
+      - name: Fetch quotes, closes and news
+        env:
+          FORCE_SHARES: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python scripts/update_data.py
+
+      - name: Commit changed data
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git commit -m "데이터 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

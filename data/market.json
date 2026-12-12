@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-12-09",
+  "pT": 349.02,
+  "pS": 137.98,
+  "quote": {
+    "kind": "close",
+    "at": "2026-12-09T21:00:00Z"
+  },
+  "nT": 3952757946,
+  "nS": 13581063709,
+  "sharesAsOf": "2026-10-15",
+  "sharesNote": "두 회사 3분기 보고서(10-Q) 표지, SPCX는 Class A·B 합계",
+  "shares": {
+    "T": {
+      "asOf": "2026-10-15",
+      "form": "10-Q"
+    },
+    "S": {
+      "asOf": "2026-10-15",
+      "form": "10-Q"
+    }
+  },
+  "updatedAt": "2026-12-10T02:05:52Z",
+  "src": "TSLA: Yahoo Finance / SPCX: Massive (12/9 종가)",
+  "lastRun": {
+    "at": "2026-12-10T02:05:52Z",
+    "ok": true,
+    "note": ""
+  }
+}
