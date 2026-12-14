@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T18:14:19Z",
+  "at": "2026-12-14T19:38:22Z",
   "items": [
     {
       "date": "2026-12-08",
@@ -10,17 +10,10 @@
     },
     {
       "date": "2026-12-08",
-      "source": "Bloomberg",
-      "title": "Tesla and SpaceX End Merger Talks After Reaching Impasse",
+      "source": "WSJ",
+      "title": "SpaceX, Tesla Call Off Talks to Execute Largest Merger in History",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVlhBMHh5ZXN4aTI5SEZMVTNLTnUtSENJSkVURHJPQmZoaTUySFdoT3BkMjRIWGFaNi1jMDhvNFJMOWk0dWNqdEMwN29UOVQtRmo5b1JOUlRpWWd2UEY4ZndPSFdxcXZ3UDkxd3dYdmFpQ0RQVU04NjFsZE5wcE8yeE9YUFhhcEgxdTF1NDFvMVVuNVd4RDVBN25wX2lMenRodnB4eC1uWUVSWjlQaWJSNF9R?oc=5"
-    },
-    {
-      "date": "2026-12-07",
-      "source": "중앙일보",
-      "title": "테슬라∙스페이스X 합병 협상 결렬…테슬라 주가 9% 넘게 급락",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aUGJ2aEZNYnczU1k3UklfLTU5aHJHWjJFWDR3ZUxBa3cwSTJsUWdadEpoY3EtTW13bkg1bHFBNm5VQ29sQThsWXliSmtTbi1NVE1oVFpB?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWRGViZUcwZGl3b2lySVNRNGtlVVBWdTdIeDM2Y3ZRdlN0dUVpczZKR0F3YlA0S1B1Z2VZaHNXTWpMeTFFRFNlSEE1OTlZcWNsaU9zcWdTQThKZ2pja2ZPV0NCOGVYMGw2cFdkWWVqVm50VDVfcEdz?oc=5"
     },
     {
       "date": "2026-12-07",
@@ -31,17 +24,24 @@
     },
     {
       "date": "2026-12-07",
+      "source": "연합인포맥스",
+      "title": "테슬라·스페이스 X 합병 논의 중단(상보)",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5wYkptOF9vRGg5M3JXWloyeGhycExsNUxEeGZJYVItRkhXOFdJWTJMMkZwMFMwdEFNLVQwVEhsY24tWkxKVkpNRV9PbmJpU1d3cWktWE52b2VCdGJvbm5VUHc0ZVZXZlR3dkJGUFBmU3Y?oc=5"
+    },
+    {
+      "date": "2026-12-07",
+      "source": "The New York Times",
+      "title": "Tesla and SpaceX Abandon Merger Talks",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUjJQa2Zoc1lHOU1nRFRHRkxIOXU5dVQ4N3V6aWUxSmZhQ1RnTVJNMTJpbzk1WTJTQU5UVXBmT2VwRzRGcFR1cEtYRmE4TXhFQW1RNHpvMWMtNHJGM29rY2VTSDZaaXVyVmxXcS15bG9VWElrTWhKQ1FSeHhUQWJJMEVyVzFFdw?oc=5"
+    },
+    {
+      "date": "2026-12-07",
       "source": "동아일보",
       "title": "테슬라-스페이스X ‘세기의 합병’ 무산…테슬라 주가 8% 급락",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBfRC1zV0Z0UnA1cmdUblRMYjJvNjkzS0dMaWRpT2c4QklvZy1UNW8wSENjTGNZTWpzOEpITmxhYUdPd1Z4UzgzSlVWSnQxNVVsVVh6a2Z2aWRYYnhuUmRsdFBwbHNqWWM2M0Q2b2RTMHdveTjSAWZBVV95cUxPTVFVMWl0akgtWmFhcm8tRHpZWmFaNnBESFNxQkp3ek11RGZ1X2lJem5kVGQyWVd5NTJSSWE4Q2FYcHVfVzJ2VnZEc1B6cWpMcHFxRlVacGVVSDJHRzdlcnNrQW5OV0E?oc=5"
-    },
-    {
-      "date": "2026-12-04",
-      "source": "Yahoo Finance",
-      "title": "Tesla leaves shareholders in the dark on potential SpaceX merger",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWXAydUJ4bzRnclJsSVpmQ2RiV0NXaUhnSndRZG9STngzQ1FvRXhCQ3NIeVExV0loYnZrWHJrS3AtcHBaSnN3UnpGdDhMSjZBRVlJOWpjSE1Qam9GU212Z1FFOTgyQjVYdzVqcENMaTBKQXRGNTVob0FyVVJrSDg4aHd5cDlaZVc4SFF3THZpbmFJcUFEQjZZajVpUGFDM0wxYXhjYTVrTTlvT2d4cXBBSllUMnMwcjJYU3RKM1hwanh2UQ?oc=5"
     }
   ]
 }
