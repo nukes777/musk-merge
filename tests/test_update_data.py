@@ -13,7 +13,14 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 import update_data as u  # noqa: E402
 
 NY = u.NY
-SEED = os.path.join(HERE, '..', 'data')
+# A fixed starting point (the data as first published on 2026-12-12), so the tests do not
+# depend on whatever the scheduled runs have written to data/ since.
+SEED = {
+    'market.json': {"asOf": "2026-12-09", "pT": 349.02, "pS": 137.98, "quote": {"kind": "close", "at": "2026-12-09T21:00:00Z"}, "nT": 3952757946, "nS": 13581063709, "sharesAsOf": "2026-10-15", "sharesNote": "두 회사 3분기 보고서(10-Q) 표지, SPCX는 Class A·B 합계", "shares": {"T": {"asOf": "2026-10-15", "form": "10-Q"}, "S": {"asOf": "2026-10-15", "form": "10-Q"}}, "updatedAt": "2026-12-10T02:05:52Z", "src": "TSLA: Yahoo Finance / SPCX: Massive (12/9 종가)", "lastRun": {"at": "2026-12-10T02:05:52Z", "ok": True, "note": ""}},
+    'history.json': [["2026-10-19", 368.06, 147.96], ["2026-10-20", 373.71, 147.79], ["2026-10-21", 386.47, 159.31], ["2026-10-22", 374.58, 144.75], ["2026-10-23", 372.22, 147.49], ["2026-10-26", 391.62, 146.9], ["2026-10-27", 407.46, 148.58], ["2026-10-28", 404.22, 145.23], ["2026-10-29", 403.3, 143.89], ["2026-10-30", 399.81, 134.72], ["2026-11-02", 403.82, 136.37], ["2026-11-03", 398.5, 141.31], ["2026-11-04", 385.19, 135.92], ["2026-11-05", 343.69, 123.62], ["2026-11-06", 358.22, 134.27], ["2026-11-09", 378.05, 142.07], ["2026-11-10", 379.78, 143.09], ["2026-11-11", 390.84, 139.75], ["2026-11-12", 397.45, 139.94], ["2026-11-13", 390.22, 139.11], ["2026-11-16", 379.74, 137.36], ["2026-11-17", 380.11, 141.7], ["2026-11-18", 383.72, 143.5], ["2026-11-19", 374.41, 138.43], ["2026-11-20", 345.82, 127.79], ["2026-11-23", 385.46, 133.35], ["2026-11-24", 384.68, 125.81], ["2026-11-25", 380.14, 127.44], ["2026-11-27", 400.0, 133.59], ["2026-11-30", 413.73, 137.92], ["2026-12-01", 424.46, 137.5], ["2026-12-02", 424.59, 139.87], ["2026-12-03", 424.76, 138.74], ["2026-12-04", 410.65, 132.01], ["2026-12-07", 368.12, 128.2], ["2026-12-08", 364.7, 135.13], ["2026-12-09", 349.02, 137.98]],
+    'news.json': {"at": "2026-12-10T07:33:14Z", "items": [{"date": "2026-12-07", "source": "Tesla 8-K (SEC)", "title": "테슬라 공시: 스페이스X와 합병 논의 종료", "url": "https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077532/tsla-20261207.htm"}, {"date": "2026-12-07", "source": "CNBC", "title": "스페이스X·테슬라, 가치평가 이견으로 합병 협상 종료", "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"}, {"date": "2026-12-07", "source": "Fox Business", "title": "협상 종료 소식에 테슬라 주가 9% 넘게 급락", "url": "https://www.foxbusiness.com/markets/tesla-spacex-end-talks-combine-companies-over-core-disagreement"}, {"date": "2026-12-07", "source": "IBTimes", "title": "테슬라 주가, 합병 기대가 커지기 전인 10월 20일 수준으로", "url": "https://www.ibtimes.com.au/tesla-shares-plunge-spacex-merger-talks-end-1879986"}]},
+    'deal.json': {"status": "terminated", "ratio": None, "date": "2026-12-07", "note": "12/7 테슬라 8-K·스페이스X 공식 발표: 가치평가 등 조건 합의 실패로 합병 협상 종료, 양사 특별위원회 해산"},
+}
 
 
 def ts(y, m, d, h=9, mi=30):
@@ -92,8 +99,11 @@ def routes(t_daily=WEEK_T, s_daily=WEEK_S, t_meta=None, s_meta=None, t_intra=Non
 class UpdaterTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        for f in os.listdir(SEED):
-            shutil.copy(os.path.join(SEED, f), self.dir)
+        fmt = {'market.json': u.market_text, 'history.json': u.history_text, 'news.json': u.news_text,
+               'deal.json': lambda o: json.dumps(o, ensure_ascii=False, indent=2) + '\n'}
+        for name, obj in SEED.items():  # written the way the updater writes them
+            with open(os.path.join(self.dir, name), 'w', encoding='utf-8') as f:
+                f.write(fmt[name](obj))
         u.DATA_DIR = self.dir
         self.real_get = u.http_get
         os.environ.pop('FORCE_SHARES', None)
@@ -269,6 +279,16 @@ class UpdaterTest(unittest.TestCase):
             ('2026-12-10', '연합뉴스', '머스크, 합병 재추진 가능성 일축', 'https://news.google.com/rss/articles/A2'),
             ('2026-12-08', 'CNBC', 'Tesla and SpaceX end merger talks & shares slide', 'https://news.google.com/rss/articles/B1'),
         ])
+
+    def test_only_the_newest_five_and_no_summary(self):
+        when = lambda d, h: f'{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][datetime(2026, 12, d).weekday()]}, {d:02d} Dec 2026 {h:02d}:00:00 GMT'
+        # feed order is Google's relevance order: the oldest stories come first
+        ko = rss([(f'테슬라 소식 {d}일 - 매체{d}', f'https://news.google.com/rss/articles/K{d}', when(d, 3), f'매체{d}') for d in (5, 6, 7, 8)])
+        en = rss([(f'Tesla SpaceX update {d} - Wire', f'https://news.google.com/rss/articles/E{d}', when(d, 15), 'Wire') for d in (9, 4, 11, 10)])
+        self.run_at('2026-12-12T09:10:00Z', FakeNet(routes(extra=[('q=%ED%85%8C', ko), ('q=Tesla', en)], news=False)))
+        items = self.read('news.json')['items']
+        self.assertEqual([i['url'][-3:] for i in items], ['E11', 'E10', '/E9', '/K8', '/K7'])
+        self.assertTrue(all(set(i) == {'date', 'source', 'title', 'url'} for i in items))
 
     def test_news_kept_when_feeds_fail(self):
         before = self.read('news.json')

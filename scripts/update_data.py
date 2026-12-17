@@ -6,12 +6,12 @@ It uses free public sources only, so it needs no API key and no Claude usage:
 
   prices   Yahoo Finance chart API, or CNBC's quote service if Yahoo fails
   shares   SEC EDGAR company facts (cover-page share counts), once a day
-  news     Google News RSS search, in Korean and English
+  news     Google News RSS search in Korean and English: the newest few, titles only
 
 Files in data/:
   market.json   latest quote, share counts and the last run       (written here)
   history.json  regular-session closes [[date, TSLA, SPCX], ...]   (written here)
-  news.json     {at, items: [{date, source, title, summary, url}]} (written here)
+  news.json     {at, items: [{date, source, title, url}]}         (written here)
   deal.json     merger status, edited by hand                      (never written here)
 
 A file is rewritten only when its content changes, so a run that finds nothing
@@ -54,10 +54,11 @@ NYSE_HOLIDAYS = {
 }
 EARLY_CLOSE = {'2026-11-27', '2026-12-24', '2027-11-26', '2028-07-03', '2028-11-24'}
 
-NEWS_FEEDS = [  # (query, language params, how many of the most relevant items to keep)
-    ('테슬라 스페이스X 합병 when:14d', {'hl': 'ko', 'gl': 'KR', 'ceid': 'KR:ko'}, 4),
-    ('Tesla SpaceX merger when:14d', {'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'}, 4),
+NEWS_FEEDS = [  # (query, language params)
+    ('테슬라 스페이스X 합병 when:14d', {'hl': 'ko', 'gl': 'KR', 'ceid': 'KR:ko'}),
+    ('Tesla SpaceX merger when:14d', {'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'}),
 ]
+NEWS_KEEP = 5  # the newest articles shown on the page
 NEWS_WORDS = ('테슬라', '스페이스', 'tesla', 'spacex', 'space x', '머스크', 'musk', 'tsla', 'spcx')
 
 
@@ -372,16 +373,16 @@ def parse_rss(raw, now):
         if not any(w in title.lower() for w in NEWS_WORDS):
             continue
         out.append({'date': ts.astimezone(SEOUL).date().isoformat(), 'source': source[:40], 'title': title[:120],
-                    'summary': '', 'url': link, '_ts': ts.timestamp()})
+                    'url': link, '_ts': ts.timestamp()})
     return out
 
 
 def fetch_news(now, log):
     items, failed = [], 0
-    for q, lang, take in NEWS_FEEDS:
+    for q, lang in NEWS_FEEDS:
         url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(dict({'q': q}, **lang))
         try:
-            items += parse_rss(http_get(url), now)[:take]
+            items += parse_rss(http_get(url), now)
         except Exception as e:  # noqa: BLE001
             failed += 1
             log(f'news "{q}": {e}')
@@ -394,7 +395,7 @@ def fetch_news(now, log):
             seen.add(key)
             kept.append(it)
     kept.sort(key=lambda x: x['_ts'], reverse=True)
-    return [{k: v for k, v in it.items() if not k.startswith('_')} for it in kept[:6]]
+    return [{k: v for k, v in it.items() if not k.startswith('_')} for it in kept[:NEWS_KEEP]]
 
 
 # ---------------------------------------------------------------- files
@@ -489,7 +490,7 @@ def run(now=None, log=print):
 
     found = fetch_news(now, lambda s: log('  ' + s))
     if found:
-        same = [(i['title'], i['url']) for i in found] == [(i.get('title'), i.get('url')) for i in news.get('items') or []]
+        same = found == (news.get('items') or [])
         if not same and write_text('news.json', news_text({'at': iso(now), 'items': found})):
             changed.append('news')
 
