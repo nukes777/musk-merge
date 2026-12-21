@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T21:34:50Z",
+  "at": "2026-12-21T21:51:20Z",
   "items": [
     {
       "date": "2026-12-22",
@@ -15,6 +15,12 @@
     },
     {
       "date": "2026-12-20",
+      "source": "Nasdaq",
+      "title": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOR2dUWnBsZ3NSeW9qekZBR2hDN01GMFdybkFBdGp4SzNQS0tMTVh5cXhKSHVNM2lCbTh1Rmt2NHVudDh1emR1NkwwNUI0UEthWUZnS0FfQkZKOEVRUDY5RkVkVWlhTkprUjV4VVRTOXlQZThMR1pFNkNDbUo5S0psd0NiQkdsTnlxZmppY3NSMFBtR1A5bGN5YXpHMUhIOVVNdmplQU8wdzk5cG5SZ2VwSzlrVndPZw?oc=5"
+    },
+    {
+      "date": "2026-12-20",
       "source": "shattered.io",
       "title": "SpaceX Ends Tesla Merger Talks: Dec. 7, 0 Terms Public",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMDdlQW80Y2V4aEhoV2Y2aVI3TmVkVDkzNXpCUU5BdjhTeURmYTY1eGZBWjctcS1qQ3JFWTI0dkE2ZF9FeE5FOXpoSzhsMFZFNEFOYUdpZlI3NEZXb1lwQ1hjVEw0ZTlRZUpna0RXRVpzbjZSSlNQUW9JS0JHZ2daTEV1NXVWelRsMlBVNGFwUTFDS3FhQzFGdERva0ZfRDQ?oc=5"
@@ -24,12 +30,6 @@
       "source": "The Motley Fool",
       "title": "Prediction: Where SpaceX Stock Goes After the Tesla Merger Decision",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQ3dZSjRNZVBHX1VOSXZhamtZUm5NOHpfUTVkU1cxS2hSUjNSbGRoTFVFQ1N6MEVBMmd6OW9yZGhEWlBaN295bGZzeF9yTlVfMFk1UHpoa1VnTEc3b0N3MEUybE5Rc0NEMlV6UU9NRTFDdlFyZl9uNFB0WlFsWW82TFV2Rl96ekJ2TmVzdkktUkZjY1NVaFhob3Buc2NiT2p3azk3dE5kTV9NSmo1S3c?oc=5"
-    },
-    {
-      "date": "2026-12-20",
-      "source": "The Motley Fool",
-      "title": "Bought Tesla Stock for the SpaceX Merger? Here Are Your 3 Options Now.",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPd1JLZnh6cnVueEpCVkhndGJQcTJDLUpOX3RIQ0dhTEpfVGhxMVppcDVyQ041b2RTMmF6XzMzajlERTZTUmtmbjZoY2VKejZvTVFoc1hUM0VRVkxVMjQ1MUlHcEZyMndKd28wRVJxMXU1d3BYSnd3MWlNalptakZCYlo5bXA2cXlibUN6OTc3aXpUTEtfYjhLalZOelQtSlV3YjRmU09sd3VWdjNHYWZYVA?oc=5"
     }
   ]
 }
