@@ -1,6 +1,18 @@
 {
-  "at": "2026-12-30T22:35:23Z",
+  "at": "2026-12-30T23:30:21Z",
   "items": [
+    {
+      "date": "2026-12-31",
+      "source": "연합뉴스",
+      "title": "테슬라 주가 4년만에 하락세 기록할 듯…상장 후 세 번째",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB0a1lrZ2txcmdKazhVZmRHVTlZOUNZdGFHMnFEWmh6UDRWMW1ONVZMOU1ZOGpydFhMb3RZUDN5SnRISDdyS2JQc0lBd21ZTmRYQm9vOGFjLWhwbjjSAWBBVV95cUxNTXRWQzNmOS00aHdiSmk2M3FRUkx0X2pmZzh5MlZUR3B6ejJONGRTVTNsbzVzeEh6c0xjU1pTbTBtRzRQVHFwTXdiV1FNUXpRWmVKdW9JZjJTZUpvb19HUDI?oc=5"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "디지털포커스",
+      "title": "테슬라, 스페이스X의 그록 학습 여파로 클로드 며칠간 차단",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UTEl4SjhHSlNQRXI2ajBzWTNza044SG9KcEpQbW5hd2Y3bGhrUEtId2J3YW15WXlXQkZLVkxNMW9CZEtoZWV5N0tCVlprZ0R5dWkxQ1Y2NzRyU05xZ0lWZ3plQmt0S2dGMzhKZ0g1QmY?oc=5"
+    },
     {
       "date": "2026-12-31",
       "source": "데일리안",
@@ -18,18 +30,6 @@
       "source": "뉴스핌",
       "title": "머스크 \"앤스로픽이 아니라 내가 끊었다\"…NYT 보도 반박",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5EVGNZR3EyRHdHc2RKZWZHb2U5UmhlZmtndTdhM01fNDRyS1UxVjNpYkF2akF0T29abzdBUGhmRVJLTFhvMlpUaTJUUnJsQVh5aDktR2JKUU50VGlu?oc=5"
-    },
-    {
-      "date": "2026-12-31",
-      "source": "Tesla North",
-      "title": "‘I Cut Them Off’: Musk Fires Back at Report on Claude and Grok",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcmpSOEV5bm1JT19qSkMwMkpqTVVGYkx4ZWVFVFZ5UGRKa3pOX1NfNGl3WGlZR0hqajlTamhfaHBLcHhZYjd6OTBVdmNfbUxFUS1uUzU1RmN1NUZrTjFJaml0MlBRSTR0aVNHTVhpMVRsT1Zxbm1UejktUkl4LVMzUllpbnUxWFV4cFE?oc=5"
-    },
-    {
-      "date": "2026-12-31",
-      "source": "International Business Times UK",
-      "title": "AI Model's Viral 2027 Predictions Include Alien Confirmation, Government Shutdown and SpaceX-Tesla Deal",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcWJSSzBjM1g5bXhqOHIzVUlPVjZyTld2LXQwcGRXeUNFaVlBaWx2NlB4OC04OTVBa1JWb3FIb0VxOWVqcEZUTXV1emV1bm1qRkltNUdSNTBva2FWdjVjb3FvTXJNTlBvMzRBdjFOMWxOYXJIbDFOM2VPblBBcVdSdQ?oc=5"
     }
   ]
 }
