@@ -1,6 +1,12 @@
 {
-  "at": "2026-12-31T01:10:39Z",
+  "at": "2026-12-31T01:28:20Z",
   "items": [
+    {
+      "date": "2026-12-31",
+      "source": "강원도민일보",
+      "title": "테슬라 주가 올해 14% 하락…4년 만에 연간 하락 전망",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0yalNTSUl3dE5BZmZza1U5UmJydWlnUzdNUUlVLWM4QzRqdW50cUJFbm1GLUVfRjc4bTR2VjN6dkRodmN6aEtOUUNjUE5HakhxT09FTk5kZUJ4NUFJMUMyVHE5NXFjQjA?oc=5"
+    },
     {
       "date": "2026-12-31",
       "source": "이코노미스트",
@@ -24,12 +30,6 @@
       "source": "서울경제TV",
       "title": "테슬라 올해 주가 14% 하락…4년 만에 연간 약세 전망",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1nZkVUQkkxTDlNZzgtX3B0SVRlWW1hZURTb21vYmJuSG5kWEdIRUxqUGwyaWU2MzE3Z2Q3RXh5ZHB6bUFTazdYRkxkcHZELUItVmlJVF8za1ZLd1NJREdsMHo0T2M?oc=5"
-    },
-    {
-      "date": "2026-12-31",
-      "source": "BigGo Finance",
-      "title": "Tesla Shares Plunge 14%, on Track for First Annual Decline in Four Years",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OSEE3VEhtRkJ0MFhLYl9rZ1NGMHJkR0ZTUHE2Wk5rbjdLRm5sUnR2M214RHRjUk9KV2xLY3I0eTB5UlJmc2J4YjJVcG8xcE5BYmFpZXRJaTgtaGptSkRiODh0MkFrZ1BGaF8taEZOQVV0ZFpEYWc?oc=5"
     }
   ]
 }
