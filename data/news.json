@@ -1,11 +1,23 @@
 {
-  "at": "2026-12-31T01:28:20Z",
+  "at": "2026-12-31T04:01:48Z",
   "items": [
+    {
+      "date": "2026-12-31",
+      "source": "Foreign Policy Journal",
+      "title": "Collapsed SpaceX Merger And AI Pivot Leave Tesla (NASDAQ: TSLA) Facing Worst Stock Year Since 2022",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ3RPbkRSb2pnZl85VGNpeld2WnZpZk1CMjI1LXp2Nl9jUkkwanRETERWa3U2cndzQ2JQaGxkVGJzYm9rMUVtMy1NN2R5ZEhHNGFFWmprUlQydVZocUpOd3dTM19RRlpTQVRMMnYtcmZBdXFvOHhoZGpvV051dVVZY3pBeF9lYjlSb1VoQW9OOWNxUEhHdFdPaC05RldCOWJ6cWJRNXhqamhXVGVEbHU4ZUZLMVJ6YURKcDUyN19tWUFBemtVMjN3WHlDMVh4NGtVLVpZa3B4Vk00YXJT?oc=5"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "이데일리",
+      "title": "테슬라 성장스토리 안 먹히나…4년 만에 주가 연간 하락",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkZuSklBU1RvaGViSVdPcTVMUVJpekNWeHBsNXctZXBuYWxCQ1dWR1JwOTVXNjRXVkVaR0R4aWlzSVpVcHdLX1VTdk1lNkdOWUZndzlFcHJvdWhraEZUVk9TbHdXa0pGMG9vZkR1Tkg5b1lyQXB0WVNVYWUxVVpBeg?oc=5"
+    },
     {
       "date": "2026-12-31",
       "source": "강원도민일보",
       "title": "테슬라 주가 올해 14% 하락…4년 만에 연간 하락 전망",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0yalNTSUl3dE5BZmZza1U5UmJydWlnUzdNUUlVLWM4QzRqdW50cUJFbm1GLUVfRjc4bTR2VjN6dkRodmN6aEtOUUNjUE5HakhxT09FTk5kZUJ4NUFJMUMyVHE5NXFjQjA?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03RndfY1BFZVROVEtQRS10VlBzdGdVamdtaW5GME00OXM0cXVkRWxweWlGcDV6RXBGcFFWMDQyaUFhMzdtX2I2OEd2YWFKS0FVTkF4RnM1aW5VOFBSa2Y1bmxoblg5SkVX?oc=5"
     },
     {
       "date": "2026-12-31",
@@ -18,18 +30,6 @@
       "source": "산경투데이",
       "title": "테슬라, 4년 만에 연간 주가 하락 전망…AI 기대감 약화",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1HaTZQYkxRR1d5WnJKeDgwMkdqMGl4QzE5OWw4QXo3UUsxNHdZQ1ZQbmlIbTlCT0psWU41ME45SXNuV1dIajVXMGMyeDRneG5IV1BabXFxamh4UzlVNXhEbVE4cTd1ek1GUm5hc1pabmbSAXRBVV95cUxOTVBZRnlma3h5UTFzdDlYbFBGT1dpN2EzZENiZUlWRHI2a1RLcHJ5N0tBbTFEelhVUlYyQmpYbnZDTlI3QnJNN1ZtQXpPRTE1S0h2dVFCamg1VEhIZ0M1RnVhWFZUa3FVb3MzTFNZYmNTOTBMWA?oc=5"
-    },
-    {
-      "date": "2026-12-31",
-      "source": "뉴스핌",
-      "title": "[미국 특징주] 테슬라 주가 4년 만에 연간 하락 전망...인도량은 반등 예상",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14THlBNU1YUWtUOGw5M0NZTkF2cVU3UnBkOG1MWjNZMUVZbUJZY01CbThxcVZxbkdCWWtpTWdJSE5qTW9uNmRBMk1pVXFQN2cyRDh5OEJnY0l4eXk5?oc=5"
-    },
-    {
-      "date": "2026-12-31",
-      "source": "서울경제TV",
-      "title": "테슬라 올해 주가 14% 하락…4년 만에 연간 약세 전망",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1nZkVUQkkxTDlNZzgtX3B0SVRlWW1hZURTb21vYmJuSG5kWEdIRUxqUGwyaWU2MzE3Z2Q3RXh5ZHB6bUFTazdYRkxkcHZELUItVmlJVF8za1ZLd1NJREdsMHo0T2M?oc=5"
     }
   ]
 }
